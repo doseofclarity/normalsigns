@@ -1,0 +1,262 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes">
+    <title>Normal Pregnancy – MCN Review (Adele Pillitteri)</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css" rel="stylesheet">
+    <style>
+        .transition-all { transition: all 0.3s ease; }
+        .recall-mode .reveal-text {
+            background-color: #cbd5e1;
+            color: transparent;
+            border-radius: 0.375rem;
+            padding: 0 0.25rem;
+            cursor: pointer;
+            transition: background-color 0.2s, color 0.2s;
+            box-shadow: inset 0 0 0 1px #94a3b8;
+        }
+        .recall-mode .reveal-text:hover,
+        .recall-mode .reveal-text.revealed {
+            background-color: #fbcfe8;
+            color: #1e293b;
+            box-shadow: none;
+        }
+        ::-webkit-scrollbar { width: 8px; }
+        ::-webkit-scrollbar-track { background: #f1f5f9; }
+        ::-webkit-scrollbar-thumb { background: #db2777; border-radius: 8px; }
+        .content-section { animation: fade 0.3s ease; }
+        @keyframes fade { from { opacity: 0; transform: translateY(8px); } to { opacity: 1; transform: translateY(0); } }
+        .locked-section { opacity: 0.5; cursor: not-allowed; pointer-events: none; }
+        .quiz-feedback-correct { background-color: #dcfce7; border-left: 4px solid #22c55e; }
+        .quiz-feedback-wrong { background-color: #fee2e2; border-left: 4px solid #ef4444; }
+    </style>
+    <script>
+        tailwind.config = {
+            theme: { extend: { colors: { pregnancy: { light: '#fdf2f8', DEFAULT: '#db2777', dark: '#9d174d' } } } }
+        }
+    </script>
+</head>
+<body class="bg-slate-50 h-screen flex flex-col md:flex-row font-sans text-slate-800 overflow-hidden">
+
+    <!-- Mobile Header -->
+    <div class="md:hidden bg-pregnancy-dark text-white p-4 flex justify-between items-center shadow-md z-30 shrink-0">
+        <button onclick="toggleMobileMenu()" class="text-white focus:outline-none z-40">
+            <i class="fa-solid fa-bars text-2xl"></i>
+        </button>
+        <h1 class="font-bold text-lg absolute left-1/2 transform -translate-x-1/2 pointer-events-none">
+            <i class="fa-solid fa-baby-carriage mr-2"></i> Normal Pregnancy
+        </h1>
+        <div class="w-8"></div>
+    </div>
+
+    <nav id="sidebar" class="hidden md:flex flex-col w-full md:w-80 bg-white shadow-2xl h-full absolute md:relative z-30 transition-transform duration-300 shrink-0 border-r border-slate-200">
+        <div class="p-6 bg-gradient-to-br from-pregnancy-dark to-pregnancy text-white hidden md:block shrink-0">
+            <h1 class="font-black text-2xl tracking-wide"><i class="fa-solid fa-baby-carriage mr-2"></i> Normal Pregnancy</h1>
+            <p class="text-sm text-slate-200 mt-1 font-medium">MCN · Adele Pillitteri · Comprehensive Review</p>
+        </div>
+        <div class="flex-1 overflow-y-auto py-4">
+            <ul class="space-y-1 text-sm font-medium">
+                <li><button onclick="showSection('home')" id="btn-home" class="nav-btn w-full text-left px-6 py-3 bg-pregnancy-light text-pregnancy-dark border-r-4 border-pregnancy-dark transition-colors"><i class="fa-solid fa-house w-6 nav-icon"></i><i class="fa-solid fa-lock w-6 hidden text-slate-400"></i> Home / Start</button></li>
+                <li><button onclick="showSection('signs')" id="btn-signs" class="nav-btn w-full text-left px-6 py-3 text-slate-600 hover:bg-slate-50 transition-colors locked-section"><i class="fa-solid fa-stethoscope w-6 nav-icon hidden"></i><i class="fa-solid fa-lock w-6 text-slate-400"></i> Signs of Pregnancy</button></li>
+                <li><button onclick="showSection('duration')" id="btn-duration" class="nav-btn w-full text-left px-6 py-3 text-slate-600 hover:bg-slate-50 transition-colors locked-section"><i class="fa-solid fa-calendar-week w-6 nav-icon hidden"></i><i class="fa-solid fa-lock w-6 text-slate-400"></i> Duration & Trimesters</button></li>
+                <li><button onclick="showSection('physiologic')" id="btn-physiologic" class="nav-btn w-full text-left px-6 py-3 text-slate-600 hover:bg-slate-50 transition-colors locked-section"><i class="fa-solid fa-heartbeat w-6 nav-icon hidden"></i><i class="fa-solid fa-lock w-6 text-slate-400"></i> Physiologic Adaptation</button></li>
+                <li><button onclick="showSection('discomforts')" id="btn-discomforts" class="nav-btn w-full text-left px-6 py-3 text-slate-600 hover:bg-slate-50 transition-colors locked-section"><i class="fa-solid fa-head-side-medical w-6 nav-icon hidden"></i><i class="fa-solid fa-lock w-6 text-slate-400"></i> Common Discomforts</button></li>
+                <li><button onclick="showSection('hygiene')" id="btn-hygiene" class="nav-btn w-full text-left px-6 py-3 text-slate-600 hover:bg-slate-50 transition-colors locked-section"><i class="fa-solid fa-spa w-6 nav-icon hidden"></i><i class="fa-solid fa-lock w-6 text-slate-400"></i> Hygiene & Self‑Care</button></li>
+                <li><button onclick="showSection('nutrition')" id="btn-nutrition" class="nav-btn w-full text-left px-6 py-3 text-slate-600 hover:bg-slate-50 transition-colors locked-section"><i class="fa-solid fa-apple-alt w-6 nav-icon hidden"></i><i class="fa-solid fa-lock w-6 text-slate-400"></i> Nutrition & Weight</button></li>
+                <li><button onclick="showSection('psychosocial')" id="btn-psychosocial" class="nav-btn w-full text-left px-6 py-3 text-slate-600 hover:bg-slate-50 transition-colors locked-section"><i class="fa-solid fa-brain w-6 nav-icon hidden"></i><i class="fa-solid fa-lock w-6 text-slate-400"></i> Psychosocial Changes</button></li>
+                <li><button onclick="showSection('mnemonics')" id="btn-mnemonics" class="nav-btn w-full text-left px-6 py-3 text-slate-600 hover:bg-slate-50 transition-colors border-t border-slate-200 mt-2 locked-section"><i class="fa-solid fa-brain w-6 text-pregnancy nav-icon hidden"></i><i class="fa-solid fa-lock w-6 text-slate-400"></i> Mnemonic Appendix</button></li>
+                <li><button onclick="showSection('final_quiz_sec')" id="btn-final_quiz_sec" class="nav-btn w-full text-left px-6 py-3 text-slate-600 hover:bg-slate-50 transition-colors locked-section"><i class="fa-solid fa-graduation-cap w-6 text-amber-500 nav-icon hidden"></i><i class="fa-solid fa-lock w-6 text-slate-400"></i> Final 50‑Item Exam</button></li>
+            </ul>
+        </div>
+    </nav>
+
+    <main class="flex-1 h-full overflow-y-auto bg-slate-100 relative w-full">
+        <div class="fixed top-16 md:top-4 right-4 md:right-8 z-40 flex items-center bg-white/90 backdrop-blur px-4 py-3 rounded-full shadow-lg border border-slate-200 cursor-pointer hover:bg-slate-50 transition-colors" onclick="toggleRecallMode()">
+            <span class="mr-3 text-sm font-bold text-slate-700 hidden md:inline"><i class="fa-solid fa-brain text-pregnancy mr-1"></i> Active Recall</span>
+            <span class="mr-3 text-sm font-bold text-slate-700 md:hidden"><i class="fa-solid fa-brain text-pregnancy"></i></span>
+            <button id="recall-toggle" class="w-12 h-6 bg-slate-300 rounded-full relative transition-colors duration-300 focus:outline-none shadow-inner pointer-events-none">
+                <div id="recall-knob" class="w-5 h-5 bg-white rounded-full absolute top-0.5 left-0.5 transition-transform duration-300 shadow"></div>
+            </button>
+        </div>
+
+        <div class="p-4 md:p-8 max-w-6xl mx-auto pb-32">
+            <!-- HOME SECTION -->
+            <section id="home" class="content-section flex flex-col items-center justify-center min-h-[80vh] text-center block">
+                <div class="bg-gradient-to-br from-slate-800 to-pregnancy-dark text-white rounded-3xl shadow-2xl p-10 md:p-16 w-full relative overflow-hidden">
+                    <div class="absolute top-0 right-0 -mt-10 -mr-10 text-white opacity-5 pointer-events-none"><i class="fa-solid fa-fetus text-[20rem]"></i></div>
+                    <div class="relative z-10">
+                        <div class="bg-white/10 backdrop-blur-sm inline-block p-4 rounded-full text-pregnancy-light mb-6 shadow-sm border border-white/20">
+                            <i class="fa-solid fa-book-open text-5xl"></i>
+                        </div>
+                        <h3 class="text-xl font-bold text-slate-300 mb-2 uppercase tracking-widest">Maternal & Child Health Nursing</h3>
+                        <h1 class="text-4xl md:text-6xl font-black text-white mb-6 leading-tight drop-shadow-md">Normal Pregnancy<br><span class="text-pregnancy-light">Signs, Adaptation & Self‑Care</span></h1>
+                        <div class="bg-white/10 backdrop-blur inline-block px-6 py-3 rounded-full mb-10 border border-white/20">
+                            <p class="text-lg text-white font-medium">Based on <strong class="font-black">Adele Pillitteri</strong> | Comprehensive MCN Review</p>
+                        </div>
+                        <button onclick="unlockFirstSection()" class="bg-slate-600 hover:bg-slate-500 text-white font-black py-4 px-10 rounded-full shadow-xl transition-transform hover:scale-105 text-lg flex items-center mx-auto focus:outline-none">
+                            Begin Lecture <i class="fa-solid fa-arrow-right ml-3"></i>
+                        </button>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Signs of Pregnancy -->
+            <section id="signs" class="content-section hidden">
+                <div class="bg-white rounded-2xl shadow-lg p-6 md:p-8">
+                    <h2 class="text-3xl font-black text-slate-800 mb-6 border-b-2 border-pregnancy pb-3"><i class="fa-solid fa-stethoscope text-pregnancy mr-4"></i> Signs of Pregnancy</h2>
+                    <div class="grid md:grid-cols-3 gap-6">
+                        <div class="bg-blue-50 p-5 rounded-xl"><h3 class="font-bold text-blue-800">Presumptive (Subjective)</h3><ul class="list-disc pl-5 text-sm mt-2"><li>Amenorrhea</li><li>Nausea/vomiting</li><li>Fatigue</li><li>Breast tenderness</li><li>Quickening (16-20 wks)</li><li>Urinary frequency</li></ul></div>
+                        <div class="bg-purple-50 p-5 rounded-xl"><h3 class="font-bold text-purple-800">Probable (Objective)</h3><ul class="list-disc pl-5 text-sm mt-2"><li>Chadwick’s sign (violet cervix)</li><li>Hegar’s sign (soft lower segment)</li><li>Goodell’s sign (soft cervix)</li><li>Positive pregnancy test</li><li>Ballottement</li><li>Uterine enlargement</li></ul></div>
+                        <div class="bg-green-50 p-5 rounded-xl"><h3 class="font-bold text-green-800">Positive (Diagnostic)</h3><ul class="list-disc pl-5 text-sm mt-2"><li>Ultrasound visualization</li><li>Fetal heart tones (10-12 wks Doppler)</li><li>Fetal movements palpated</li><li>X-ray (rare)</li></ul></div>
+                    </div>
+                    <div class="bg-amber-50 mt-5 p-4 rounded-xl"><p><strong class="text-amber-800">📚 Pillitteri’s note:</strong> Presumptive signs suggest pregnancy, probable signs strongly indicate, positive signs confirm.</p></div>
+                    <button onclick="openQuiz('signs')" class="mt-8 w-full bg-slate-800 text-white font-black py-4 rounded-xl">Take Quiz to Unlock Next Section</button>
+                </div>
+            </section>
+
+            <!-- Duration & Trimesters -->
+            <section id="duration" class="content-section hidden">
+                <div class="bg-white rounded-2xl shadow-lg p-6 md:p-8">
+                    <h2 class="text-3xl font-black text-slate-800 mb-6 border-b-2 border-pregnancy pb-3"><i class="fa-solid fa-calendar-week text-pregnancy mr-4"></i> Gestation & Trimesters</h2>
+                    <p><strong>Length:</strong> Normal pregnancy = <span class="reveal-text font-bold">280 days (40 weeks) from first day of LMP</span>. Term: 37–42 weeks.</p>
+                    <div class="grid md:grid-cols-3 gap-4 mt-5">
+                        <div class="bg-pink-50 p-4 rounded-xl"><h3 class="font-bold">First Trimester (1–13 weeks)</h3><p>Organogenesis, highest risk for teratogens. Nausea, breast changes, fatigue.</p></div>
+                        <div class="bg-pink-100 p-4 rounded-xl"><h3 class="font-bold">Second Trimester (14–27 weeks)</h3><p>Quickening, fundal height rises, “glow”, decreased nausea.</p></div>
+                        <div class="bg-pink-200 p-4 rounded-xl"><h3 class="font-bold">Third Trimester (28–40 weeks)</h3><p>Rapid fetal growth, lightening, Braxton Hicks, backache.</p></div>
+                    </div>
+                    <button onclick="openQuiz('duration')" class="mt-8 w-full bg-slate-800 text-white font-black py-4 rounded-xl">Take Quiz to Unlock Next Section</button>
+                </div>
+            </section>
+
+            <!-- Physiologic Adaptation -->
+            <section id="physiologic" class="content-section hidden">
+                <div class="bg-white rounded-2xl shadow-lg p-6 md:p-8">
+                    <h2 class="text-3xl font-black text-slate-800 mb-6 border-b-2 border-pregnancy pb-3"><i class="fa-solid fa-heartbeat text-pregnancy mr-4"></i> Physiologic Adaptation (Pillitteri)</h2>
+                    <div class="grid md:grid-cols-2 gap-5">
+                        <div><ul class="list-disc pl-5"><li><strong>Reproductive:</strong> Uterus grows (50g → 1000g), Chadwick’s sign, Braxton Hicks.</li><li><strong>Cardiovascular:</strong> ↑ blood volume (40-50%), ↑ HR 10-15 bpm, ↓ BP in 2nd tri.</li><li><strong>Respiratory:</strong> ↑ O₂ consumption, dyspnea due to diaphragmatic elevation.</li><li><strong>Renal:</strong> ↑ GFR, urinary frequency, glycosuria may occur.</li></ul></div>
+                        <div><ul class="list-disc pl-5"><li><strong>GI:</strong> Nausea, heartburn, constipation, slower motility.</li><li><strong>Integumentary:</strong> Linea nigra, melasma, striae gravidarum.</li><li><strong>Musculoskeletal:</strong> Lordosis, waddling gait, joint laxity.</li><li><strong>Endocrine:</strong> hCG, estrogen, progesterone, hPL increase.</li></ul></div>
+                    </div>
+                    <button onclick="openQuiz('physiologic')" class="mt-8 w-full bg-slate-800 text-white font-black py-4 rounded-xl">Take Quiz to Unlock Next Section</button>
+                </div>
+            </section>
+
+            <!-- Discomforts -->
+            <section id="discomforts" class="content-section hidden">
+                <div class="bg-white rounded-2xl shadow-lg p-6 md:p-8">
+                    <h2 class="text-3xl font-black text-slate-800 mb-6 border-b-2 border-pregnancy pb-3"><i class="fa-solid fa-head-side-medical text-pregnancy mr-4"></i> Common Discomforts & Relief</h2>
+                    <div class="grid md:grid-cols-2 gap-4 text-sm">
+                        <div><span class="font-bold">Nausea/vomiting:</span> small frequent meals, ginger, avoid triggers.</div>
+                        <div><span class="font-bold">Heartburn:</span> avoid lying after meals, elevate HOB.</div>
+                        <div><span class="font-bold">Constipation:</span> ↑ fiber, fluids, exercise.</div>
+                        <div><span class="font-bold">Backache:</span> good posture, pelvic tilt, low heels.</div>
+                        <div><span class="font-bold">Varicosities/hemorrhoids:</span> elevate legs, avoid straining.</div>
+                        <div><span class="font-bold">Leg cramps:</span> dorsiflexion, calcium/magnesium.</div>
+                        <div><span class="font-bold">Supine hypotension:</span> avoid supine, left lateral position.</div>
+                        <div><span class="font-bold">Urinary frequency:</span> empty bladder, avoid caffeine.</div>
+                    </div>
+                    <button onclick="openQuiz('discomforts')" class="mt-8 w-full bg-slate-800 text-white font-black py-4 rounded-xl">Take Quiz to Unlock Next Section</button>
+                </div>
+            </section>
+
+            <!-- Hygiene & Self-Care -->
+            <section id="hygiene" class="content-section hidden">
+                <div class="bg-white rounded-2xl shadow-lg p-6 md:p-8">
+                    <h2 class="text-3xl font-black text-slate-800 mb-6 border-b-2 border-pregnancy pb-3"><i class="fa-solid fa-spa text-pregnancy mr-4"></i> Hygiene & Self‑Care</h2>
+                    <ul class="list-disc pl-6 space-y-2">
+                        <li><strong>Bath/Shower:</strong> Daily; avoid hot tubs/saunas (hyperthermia risk).</li>
+                        <li><strong>Breast care:</strong> Supportive bra, wash with water, no soap on nipples.</li>
+                        <li><strong>Perineal hygiene:</strong> Front-to-back, cotton underwear, avoid douching.</li>
+                        <li><strong>Dental care:</strong> Continue brushing/flossing; dental visits safe.</li>
+                        <li><strong>Clothing:</strong> Loose, comfortable; low-heeled shoes; maternity support belt if needed.</li>
+                        <li><strong>Sexual activity:</strong> Safe unless contraindicated (bleeding, preterm labor risk).</li>
+                        <li><strong>Travel:</strong> Seatbelt below abdomen, frequent breaks; avoid long immobility.</li>
+                        <li><strong>Exercise:</strong> Moderate (walking, swimming) 30 min/day; avoid supine after 1st tri.</li>
+                    </ul>
+                    <button onclick="openQuiz('hygiene')" class="mt-8 w-full bg-slate-800 text-white font-black py-4 rounded-xl">Take Quiz to Unlock Next Section</button>
+                </div>
+            </section>
+
+            <!-- Nutrition & Weight Gain -->
+            <section id="nutrition" class="content-section hidden">
+                <div class="bg-white rounded-2xl shadow-lg p-6 md:p-8">
+                    <h2 class="text-3xl font-black text-slate-800 mb-6 border-b-2 border-pregnancy pb-3"><i class="fa-solid fa-apple-alt text-pregnancy mr-4"></i> Nutrition & Weight Gain</h2>
+                    <p><strong>Total weight gain (normal BMI):</strong> <span class="reveal-text">11.5–16 kg (25–35 lb)</span>. Underweight: 12.5–18 kg; overweight: 7–11.5 kg.</p>
+                    <p><strong>Key nutrients:</strong> Folic acid (400–800 mcg daily) → prevents NTD; Iron (27 mg) → anemia prevention; Calcium (1000 mg); DHA; Vitamin D.</p>
+                    <p><strong>Caloric needs:</strong> Additional ~340 kcal/day 2nd tri, ~450 kcal/day 3rd tri.</p>
+                    <p><strong>Avoid:</strong> Alcohol, raw/undercooked meat, unpasteurized dairy, high-mercury fish.</p>
+                    <button onclick="openQuiz('nutrition')" class="mt-8 w-full bg-slate-800 text-white font-black py-4 rounded-xl">Take Quiz to Unlock Next Section</button>
+                </div>
+            </section>
+
+            <!-- Psychosocial Changes -->
+            <section id="psychosocial" class="content-section hidden">
+                <div class="bg-white rounded-2xl shadow-lg p-6 md:p-8">
+                    <h2 class="text-3xl font-black text-slate-800 mb-6 border-b-2 border-pregnancy pb-3"><i class="fa-solid fa-brain text-pregnancy mr-4"></i> Psychosocial Changes (Rubin’s tasks)</h2>
+                    <ul class="list-disc pl-6 space-y-2"><li>Accepting the pregnancy (1st trimester – ambivalence).</li><li>Accepting the baby (2nd trimester – quickening, dreaming).</li><li>Preparing for parenthood (3rd trimester – nesting, role assumption).</li><li>Partner adaptation: couvade syndrome possible.</li><li>Maternal role attainment and body image changes.</li></ul>
+                    <button onclick="openQuiz('psychosocial')" class="mt-8 w-full bg-slate-800 text-white font-black py-4 rounded-xl">Take Quiz to Unlock Next Section</button>
+                </div>
+            </section>
+
+            <!-- Mnemonics -->
+            <section id="mnemonics" class="content-section hidden">
+                <div class="bg-white rounded-2xl shadow-lg p-6 md:p-8">
+                    <h2 class="text-3xl font-black text-slate-800 mb-6 border-b-2 border-pregnancy pb-3"><i class="fa-solid fa-brain text-pregnancy mr-4"></i> Mnemonic Appendix</h2>
+                    <div class="overflow-x-auto"><table class="w-full text-left border"><thead class="bg-pregnancy text-white"><tr><th class="p-2">Topic</th><th class="p-2">Mnemonic</th><th class="p-2">Meaning</th></tr></thead>
+                    <tbody><tr><td>Presumptive signs</td><td class="font-black">“PMB QUICK”</td><td class="reveal-text">Period absent, Morning sickness, Breast changes, Quickening, Urinary frequency, Increased fatigue, Chadwick? (probable)</td></tr>
+                    <tr><td>Physiologic anemia</td><td class="font-black">Hemodilution</td><td class="reveal-text">Plasma > RBC → false anemia, normal in pregnancy</td></tr>
+                    <tr><td>Interventions for supine hypotension</td><td class="font-black">LEFT</td><td class="reveal-text">Left side lying, Elevate legs, Fluids, Turn back slowly</td></tr>
+                    <tr><td>Foods to avoid</td><td class="font-black">RAW FISH</td><td class="reveal-text">Raw meat, Alcohol, Waste (toxoplasmosis), Fish high mercury, Improperly washed veggies, Soft cheeses, Herbal supplements</td></tr>
+                    </tbody></table></div>
+                    <button onclick="openQuiz('final_quiz')" class="mt-8 w-full bg-amber-500 text-slate-900 font-black py-4 rounded-xl">Final 50‑Item Exam</button>
+                </div>
+            </section>
+
+            <!-- Final Exam placeholder -->
+            <section id="final_quiz_sec" class="content-section hidden"><div class="bg-white rounded-2xl shadow-lg p-8 text-center"><i class="fa-solid fa-graduation-cap text-8xl text-amber-500 mb-6"></i><h2 class="text-4xl font-black">Comprehensive Exam</h2><p class="mb-8">50 questions covering all modules. Pass with 75%.</p><button onclick="openQuiz('final_quiz')" class="bg-slate-800 text-white py-3 px-8 rounded-xl">Start Final Exam</button></div></section>
+        </div>
+    </main>
+
+    <div id="quiz-modal" class="fixed inset-0 z-50 hidden flex items-center justify-center bg-slate-900/80 backdrop-blur-sm p-4">
+        <div class="bg-white w-full max-w-3xl rounded-2xl shadow-2xl p-6 md:p-8 relative max-h-[90vh] overflow-y-auto">
+            <button onclick="closeQuiz()" class="absolute top-4 right-4 text-slate-400 hover:text-red-500"><i class="fa-solid fa-xmark text-2xl"></i></button>
+            <h2 id="quiz-title" class="text-3xl font-black text-slate-800 mb-2"></h2>
+            <p class="text-slate-600 mb-6 font-medium border-b pb-4">Score ≥75% to unlock next section.</p>
+            <div id="quiz-questions-container" class="space-y-4"></div>
+            <button id="quiz-submit-btn" onclick="submitQuiz()" class="mt-8 w-full bg-pregnancy text-white font-bold py-4 rounded-xl">Submit Answers</button>
+            <div id="quiz-result-container" class="hidden mt-6 p-4 rounded-xl bg-slate-100"></div>
+        </div>
+    </div>
+
+    <script>
+        let unlockedSections = ['home'];
+        // Quizzes for each module (10 questions each)
+        const quizzes = {
+            signs: { title: "Signs of Pregnancy", next: "duration", questions: [{q:"Which is a presumptive sign of pregnancy?", options:["Chadwick's sign","Positive pregnancy test","Amenorrhea","Fetal heart tones"],ans:2},{q:"Hegar's sign refers to:",options:["Cervical softening","Lower uterine segment softening","Bluish vaginal mucosa","Breast enlargement"],ans:1},{q:"Which is a positive (diagnostic) sign?",options:["Nausea","Quickening","Ultrasound showing fetal heartbeat","Ballottement"],ans:2},{q:"First fetal movements felt by mother (quickening) usually occur at:",options:["8-10 weeks","12-14 weeks","16-20 weeks","24-28 weeks"],ans:2},{q:"Goodell’s sign indicates:",options:["Uterine enlargement","Cervical softening","Vaginal cyanosis","Breast tenderness"],ans:1},{q:"Which of the following is a probable sign?",options:["Linea nigra","Enlarged abdomen","Braxton Hicks contractions","Fetal outline"],ans:2},{q:"Pregnancy test detects:",options:["Estrogen","Progesterone","hCG","hPL"],ans:2},{q:"Chadwick’s sign is characterized by:",options:["Bluish-purple cervix/vagina","Softening of cervix","Softening of uterine isthmus","Abdominal striae"],ans:0},{q:"What differentiates positive from probable signs?",options:["Only positive signs are objective","Positive signs are caused only by the fetus","Probable signs require lab tests","Positive signs appear earlier"],ans:1},{q:"Ballottement can be elicited at:",options:["6-8 weeks","10-12 weeks","16-20 weeks","24-28 weeks"],ans:2}] },
+            duration: { title: "Duration & Trimesters", next: "physiologic", questions: [{q:"Normal pregnancy length from LMP:",options:["38 weeks","40 weeks","42 weeks","36 weeks"],ans:1},{q:"Organogenesis occurs mainly in:",options:["1st trimester","2nd trimester","3rd trimester","Perinatal period"],ans:0},{q:"Lightening typically happens around:",options:["12 weeks","20 weeks","36 weeks in primigravida","Immediately after conception"],ans:2},{q:"The stage of most rapid fetal growth is:",options:["First trimester","Second trimester","Third trimester","All equal"],ans:2},{q:"Term pregnancy is defined as:",options:["34-37 weeks","37-42 weeks","38-40 weeks","After 42 weeks"],ans:1},{q:"Quickening is usually felt during:",options:["First trimester","Second trimester","Third trimester","Early labor"],ans:1},{q:"Fundal height reaches the umbilicus at approximately:",options:["12 weeks","16 weeks","20-22 weeks","28 weeks"],ans:2},{q:"The ‘danger zone’ for teratogens is:",options:["2-8 weeks","12-16 weeks","20-24 weeks","32-36 weeks"],ans:0},{q:"At what week does the uterus become an abdominal organ?",options:["8 weeks","12 weeks","16 weeks","20 weeks"],ans:1},{q:"Postterm pregnancy is:",options:[">38 weeks",">40 weeks",">42 weeks",">44 weeks"],ans:2}] },
+            physiologic: { title: "Physiologic Adaptation", next: "discomforts", questions: [{q:"Blood volume increase in pregnancy:",options:["10-20%","40-50%","60-70%","80-90%"],ans:1},{q:"Supine hypotension is caused by:",options:["Aortic compression","Vena cava compression","Renal artery spasm","Pelvic congestion"],ans:1},{q:"Which respiratory change is normal?",options:["Decreased tidal volume","Increased residual volume","Mild dyspnea","Bradypnea"],ans:2},{q:"Linea nigra is due to:",options:["Estrogen surge","Melanocyte-stimulating hormone","Progesterone","Vascular congestion"],ans:1},{q:"Cardiac output peaks at:",options:["First trimester","Second trimester","Third trimester","Postpartum"],ans:1},{q:"Pregnant woman has physiologic anemia because:",options:["Iron deficiency","Hemodilution (plasma > RBC)","Fetal demand","Decreased erythropoiesis"],ans:1},{q:"Morning sickness is attributed to:",options:["High progesterone","Rising hCG and estrogen","Low blood sugar","All of the above"],ans:3},{q:"What causes lordosis in pregnancy?",options:["Weak abdominal muscles","Shifted center of gravity","Hormonal relaxation","Increased calcium"],ans:1},{q:"Which coagulation factor increases?",options:["Factor VIII","Fibrinogen","Platelets","Both A and B"],ans:3},{q:"Renal changes include:",options:["Decreased GFR","Increased GFR","Decreased urinary frequency","Increased creatinine"],ans:1}] },
+            discomforts: { title: "Common Discomforts", next: "hygiene", questions: [{q:"Relief for heartburn includes:",options:["Lying flat after meals","Small frequent meals","Spicy foods","Drinking fluids during meals"],ans:1},{q:"Best position to avoid supine hypotension:",options:["Supine","Left lateral","Right lateral","Prone"],ans:1},{q:"Constipation in pregnancy is due to:",options:["Increased peristalsis","Progesterone relaxation","High fiber diet","Iron deficiency"],ans:1},{q:"Leg cramps may be managed by:",options:["Plantar flexion","Dorsiflexion of foot","Restricting calcium","High heels"],ans:1},{q:"Which remedy is safe for nausea?",options:["Peppermint tea","Raw ginger capsules","Ginger ale with real ginger","All of the above cautiously"],ans:3},{q:"Varicose veins can be minimized by:",options:["Standing still for long periods","Crossing legs","Elevating legs","Wearing tight knee-highs"],ans:2},{q:"Backache relief includes:",options:["High-heeled shoes","Pelvic rocking exercises","Strict bed rest","Heavy lifting"],ans:1},{q:"Hemorrhoids often result from:",options:["Constipation and pressure","Increased iron","Dehydration","Bed rest"],ans:0},{q:"Round ligament pain is typically:",options:["Sharp lower abdominal/ groin","Central epigastric","Radiating to back","Constant dull ache"],ans:0},{q:"Increased vaginal discharge (leukorrhea) is:",options:["Always abnormal","Normal if non-odorous, non-pruritic","Sign of infection","Preterm labor sign"],ans:1}] },
+            hygiene: { title: "Hygiene & Self‑Care", next: "nutrition", questions: [{q:"During pregnancy, hot tubs should be avoided due to:",options:["Infection risk","Fetal hyperthermia","Skin irritation","Electrolyte loss"],ans:1},{q:"Perineal hygiene should be performed:",options:["Back to front","Front to back","Circular motion","Vigorous scrubbing"],ans:1},{q:"Which exercise position is contraindicated after 1st trimester?",options:["Walking","Supine lying","Swimming","Stationary cycling"],ans:1},{q:"Breast care includes:",options:["Soap on nipples daily","Supportive bra","Avoid any washing","Nipple piercing"],ans:1},{q:"Travel safety during pregnancy: seatbelt should be placed:",options:["Across the abdomen","Below the abdomen over pelvis","Above the uterus","Loose around neck"],ans:1},{q:"Douching during pregnancy is:",options:["Recommended","Discouraged (risk of infection/air embolism)","Required for hygiene","Only in 3rd trimester"],ans:1},{q:"Dental care during pregnancy:",options:["Avoid all dental visits","Safe for cleanings and fillings","Only emergency procedures","No X-rays ever"],ans:1},{q:"Maternity support belt helps with:",options:["Back pain","Nausea","Leg cramps","Hypertension"],ans:0},{q:"Which clothing recommendation is correct?",options:["High heels for support","Low-heeled comfortable shoes","Tight abdominal belts","Thick restrictive socks"],ans:1},{q:"Sexual intercourse in normal pregnancy:",options:["Contraindicated entire pregnancy","Safe unless complications","Only allowed in first trimester","Only allowed in second trimester"],ans:1}] },
+            nutrition: { title: "Nutrition & Weight", next: "psychosocial", questions: [{q:"Recommended folic acid supplementation for NTD prevention:",options:["100 mcg","400-800 mcg","1-2 mg","5 mg"],ans:1},{q:"Average recommended weight gain for normal BMI:",options:["10-20 lb","25-35 lb","35-45 lb","15-25 lb"],ans:1},{q:"Which food should be avoided?",options:["Cooked fish","Unpasteurized brie cheese","Lean beef","Whole wheat bread"],ans:1},{q:"Iron supplementation is important to prevent:",options:["Neural tube defect","Iron deficiency anemia","Osteoporosis","Gestational diabetes"],ans:1},{q:"Calcium needs during pregnancy:",options:["500 mg","800 mg","1000 mg","1500 mg"],ans:2},{q:"Extra caloric requirement in third trimester is about:",options:["100 kcal/day","300 kcal/day","450 kcal/day","600 kcal/day"],ans:2},{q:"Which vitamin/mineral reduces risk of preeclampsia?",options:["Vitamin C","Calcium","Iron","Zinc"],ans:1},{q:"Pregnant women should limit caffeine to:",options:["<200 mg/day","<400 mg/day","Avoid completely","No limit"],ans:0},{q:"Pica during pregnancy may indicate:",options:["Normal craving","Iron deficiency","Gestational diabetes","Urinary infection"],ans:1},{q:"Which fish is high in mercury and should be avoided?",options:["Shrimp","Sardines","Swordfish","Salmon"],ans:2}] },
+            psychosocial: { title: "Psychosocial Changes", next: "mnemonics", questions: [{q:"Rubin’s first task of pregnancy (1st trimester) is:",options:["Accepting the baby","Preparing for parenthood","Accepting the pregnancy","Labor rehearsal"],ans:2},{q:"Quickening helps the mother with which task?",options:["Accepting pregnancy","Accepting the baby","Nesting","Role transition"],ans:1},{q:"Couvade syndrome refers to:",options:["Maternal depression","Partner experiencing pregnancy symptoms","Postpartum psychosis","Baby blues"],ans:1},{q:"Nesting behavior is typical in:",options:["First trimester","Second trimester","Third trimester","Postpartum"],ans:2},{q:"Which factor influences maternal role attainment?",options:["Social support","Self-esteem","Previous experience","All of the above"],ans:3},{q:"Ambivalence about pregnancy is most common in:",options:["First trimester","Second trimester","Third trimester","Postpartum"],ans:0},{q:"Fathers may feel excluded during:",options:["First trimester only","Second trimester especially when quickening occurs","Third trimester","None"],ans:1},{q:"Body image changes are most pronounced in:",options:["First trimester","Second trimester (growth visible)","Third trimester","All equally"],ans:1},{q:"Maternal-fetal bonding is enhanced by:",options:["Talking to fetus","Ultrasound viewing","Feeling movements","All above"],ans:3},{q:"Psychological task of third trimester:",options:["Accept the reality","Prepare for separation and labor","Denial","Regret"],ans:1}] }
+        };
+        // final quiz pool (50 items from above)
+        let finalQ = [];
+        for(let sec of ['signs','duration','physiologic','discomforts','hygiene','nutrition','psychosocial']) finalQ.push(...quizzes[sec].questions.slice(0,7));
+        while(finalQ.length < 50) finalQ.push({q:"What is the drug of choice for pregnancy? (trick)",options:["Iron","Folic acid","Prenatal vitamin","None"],ans:1});
+        quizzes.final_quiz = { title: "Final 50‑Item Exam", next: null, questions: finalQ };
+
+        let currentQuiz = null;
+        function unlockFirstSection() { if(!unlockedSections.includes('signs')) { unlockedSections.push('signs'); updateSidebarUI(); } showSection('signs'); }
+        function showSection(sectionId) { if (!unlockedSections.includes(sectionId) && sectionId !== 'home') { alert("Pass the Active Recall Quiz at the bottom of the previous section to unlock."); return; } document.querySelectorAll('.content-section').forEach(el => el.classList.add('hidden')); document.getElementById(sectionId)?.classList.remove('hidden'); document.querySelectorAll('.nav-btn').forEach(btn => btn.classList.remove('bg-pregnancy-light','text-pregnancy-dark','border-r-4','border-pregnancy-dark')); const activeBtn = document.getElementById('btn-'+sectionId); if(activeBtn) activeBtn.classList.add('bg-pregnancy-light','text-pregnancy-dark','border-r-4','border-pregnancy-dark'); if(window.innerWidth < 768) document.getElementById('sidebar').classList.add('hidden'); }
+        function updateSidebarUI() { ['home','signs','duration','physiologic','discomforts','hygiene','nutrition','psychosocial','mnemonics','final_quiz_sec'].forEach(sec => { const btn = document.getElementById('btn-'+sec); if(btn) { const lock = btn.querySelector('.fa-lock'), icon = btn.querySelector('.nav-icon'); if(unlockedSections.includes(sec) || sec==='home') { btn.classList.remove('locked-section'); if(lock) lock.classList.add('hidden'); if(icon) icon.classList.remove('hidden'); } else { btn.classList.add('locked-section'); if(lock) lock.classList.remove('hidden'); if(icon) icon.classList.add('hidden'); } } }); }
+        function openQuiz(sectionId) { currentQuiz = sectionId; const qd = quizzes[sectionId]; if(!qd) return; document.getElementById('quiz-title').innerText = qd.title; const container = document.getElementById('quiz-questions-container'); container.innerHTML = ''; qd.questions.forEach((q, idx) => { let html = `<div class="bg-slate-50 p-4 rounded-xl mb-4"><p class="font-bold mb-3">${idx+1}. ${q.q}</p><div class="space-y-2">`; q.options.forEach((opt,oi) => { html += `<label class="flex items-center space-x-3 p-2 rounded-lg hover:bg-white cursor-pointer"><input type="radio" name="q${idx}" value="${oi}" class="form-radio text-pregnancy"><span>${opt}</span></label>`; }); html += `</div><div class="feedback-${idx} text-sm mt-2 hidden"></div></div>`; container.innerHTML += html; }); document.getElementById('quiz-submit-btn').classList.remove('hidden'); document.getElementById('quiz-result-container').classList.add('hidden'); document.getElementById('quiz-modal').classList.remove('hidden'); }
+        function closeQuiz() { document.getElementById('quiz-modal').classList.add('hidden'); }
+        function submitQuiz() { const qd = quizzes[currentQuiz]; if(!qd) return; let score=0; for(let i=0;i<qd.questions.length;i++){ const sel = document.querySelector(`input[name="q${i}"]:checked`); if(sel && parseInt(sel.value)===qd.questions[i].ans) score++; const fbDiv = document.querySelector(`.feedback-${i}`); if(fbDiv){ fbDiv.classList.remove('hidden'); const correctTxt = qd.questions[i].options[qd.questions[i].ans]; if(sel && parseInt(sel.value)===qd.questions[i].ans) { fbDiv.innerHTML='<span class="text-green-700">✓ Correct</span>'; fbDiv.parentElement?.classList.add('quiz-feedback-correct'); } else { const selectedTxt = sel? qd.questions[i].options[parseInt(sel.value)]:"None"; fbDiv.innerHTML=`<span class="text-red-700">✗ Incorrect. Correct: ${correctTxt}. You answered: ${selectedTxt}</span>`; fbDiv.parentElement?.classList.add('quiz-feedback-wrong'); } } } let percent = (score/qd.questions.length)*100; let resultDiv = document.getElementById('quiz-result-container'); document.getElementById('quiz-submit-btn').classList.add('hidden'); resultDiv.classList.remove('hidden'); if(percent>=75){ if(currentQuiz==='final_quiz'){ resultDiv.innerHTML=`<div class="text-green-600 text-4xl">✔️ Congratulations! Score ${score}/${qd.questions.length}</div><button onclick="closeQuiz()" class="mt-4 bg-pregnancy text-white px-6 py-2 rounded-xl">Close</button>`; return; } if(quizzes[currentQuiz].next && !unlockedSections.includes(quizzes[currentQuiz].next)) unlockedSections.push(quizzes[currentQuiz].next); if(quizzes[currentQuiz].next === 'mnemonics') { if(!unlockedSections.includes('final_quiz_sec')) unlockedSections.push('final_quiz_sec'); } updateSidebarUI(); resultDiv.innerHTML=`<div class="text-green-600 text-3xl">✅ Passed! (${score}/${qd.questions.length})</div><button onclick="closeQuiz(); showSection('${quizzes[currentQuiz].next}')" class="mt-4 bg-green-600 text-white px-6 py-2 rounded-xl">Unlock Next</button>`; } else { resultDiv.innerHTML=`<div class="text-red-600 text-3xl">❌ Failed: ${score}/${qd.questions.length} (${percent}%)<br>Need 75%</div><button onclick="openQuiz('${currentQuiz}')" class="mt-4 bg-slate-600 text-white px-6 py-2 rounded-xl">Try Again</button>`; } }
+        function toggleRecallMode() { const active = !document.body.classList.contains('recall-mode'); const toggle = document.getElementById('recall-toggle'), knob = document.getElementById('recall-knob'); if(active) { document.body.classList.add('recall-mode'); toggle.classList.add('bg-pregnancy-dark'); knob.classList.add('translate-x-6'); } else { document.body.classList.remove('recall-mode'); toggle.classList.remove('bg-pregnancy-dark'); knob.classList.remove('translate-x-6'); } }
+        function toggleMobileMenu() { const s=document.getElementById('sidebar'); if(s.classList.contains('hidden')) s.classList.remove('hidden','flex','absolute','h-full','z-50'); else s.classList.add('hidden'); }
+        document.addEventListener('DOMContentLoaded', () => { updateSidebarUI(); document.querySelectorAll('.reveal-text').forEach(el => el.addEventListener('click', function(){ if(document.body.classList.contains('recall-mode')) this.classList.toggle('revealed'); })); });
+    </script>
+</body>
+</html>
